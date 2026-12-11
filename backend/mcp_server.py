@@ -1,5 +1,6 @@
 
 from uuid import UUID
+from mcp.server.transport_security import TransportSecuritySettings
 
 from fastapi.encoders import jsonable_encoder
 from mcp.server.fastmcp import FastMCP
@@ -22,7 +23,21 @@ mcp = FastMCP(
     ),
     stateless_http=True,
     json_response=True,
-    streamable_http_path="/"
+    streamable_http_path="/",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "127.0.0.1:*",
+            "localhost:*",
+            "clientflow-633a.onrender.com",
+            "clientflow-633a.onrender.com:*",
+        ],
+        allowed_origins=[
+            "http://127.0.0.1:*",
+            "http://localhost:*",
+            "https://clientflow-633a.onrender.com",
+        ],
+    ),
 )
 
 
