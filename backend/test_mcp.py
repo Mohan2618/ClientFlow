@@ -9,7 +9,7 @@ from config import MCP_TOKEN
 
 async def main():
 
-    url = f"http://127.0.0.1:8000/mcp/{MCP_TOKEN}/"
+    url = f"https://clientflow-633a.onrender.com/mcp/{MCP_TOKEN}/"
 
     async with streamablehttp_client(url) as (
         read_stream,
